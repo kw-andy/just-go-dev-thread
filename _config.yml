@@ -1,0 +1,23 @@
+title: "just-go // thread"
+description: "A daily digest of my newsletters — what matters, why it matters, and the link."
+url: "https://thread.just-go.dev"
+author: "Andy Kwok"
+lang: "en"
+
+# Pas de thème distant : on sert nos propres layouts (léger, rapide, zéro dépendance externe).
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Les "éditions" sont des posts classiques dans _posts/, rendus en ligne sur la home.
+permalink: /:year/:month/:day/
+timezone: Europe/Paris
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

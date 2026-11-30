@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'fr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/thread.css' | relative_url }}">
+  {%- feed_meta -%}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark">//</span>
+        <span class="brand-name">thread</span>
+      </a>
+      <nav class="site-nav">
+        <a href="https://blog.just-go.dev">blog</a>
+        <a href="{{ '/feed.xml' | relative_url }}" rel="alternate">rss</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Daily newsletter digest, auto-edited. — <a href="https://blog.just-go.dev">just-go.dev</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var key = 'thread-theme';
+      var saved = localStorage.getItem(key);
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      var btn = document.getElementById('theme-toggle');
+      btn && btn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        var next = cur === 'dark' ? 'light' : (cur === 'light' ? 'dark' : (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>The feed</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section class="thread">
+  {%- for post in site.posts %}
+    {%- include edition.html post=post full=false %}
+  {%- else %}
+  <p class="edition-lede">First edition coming soon. The feed fills itself, every morning.</p>
+  {%- endfor %}
+</section>

@@ -1,0 +1,24 @@
+{%- comment -%}
+Rend une édition (un post) : date, titre, lede, puis la liste d'items.
+Attend : include.post. Les items viennent du front-matter `items:`.
+{%- endcomment -%}
+<article class="edition">
+  <p class="edition-date">{{ include.post.date | date: "%A %-d %B %Y" }}</p>
+  <h2 class="edition-title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
+  {%- if include.post.lede %}<p class="edition-lede">{{ include.post.lede }}</p>{%- endif %}
+
+  {%- for item in include.post.items %}
+  <div class="item">
+    {%- if item.source %}<span class="item-source">{{ item.source }}</span>{%- endif %}
+    <p class="item-title">
+      {%- if item.url %}<a href="{{ item.url }}" rel="noopener">{{ item.title }}</a>
+      {%- else %}{{ item.title }}{%- endif %}
+    </p>
+    {%- if item.why %}<p class="item-why">{{ item.why | markdownify | remove: '<p>' | remove: '</p>' }}</p>{%- endif %}
+  </div>
+  {%- endfor %}
+
+  {%- if include.full and include.post.content and include.post.content != "" %}
+  <div class="edition-body">{{ include.post.content }}</div>
+  {%- endif %}
+</article>
