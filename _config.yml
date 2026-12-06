@@ -21,3 +21,11 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+
+# Les éditions hebdo (Zeteo, dimanche) tombent le même jour qu'une quotidienne :
+# URL distincte pour éviter que l'une écrase l'autre.
+defaults:
+  - scope:
+      path: "_posts/*-zeteo-week.md"
+    values:
+      permalink: /:year/:month/:day/zeteo/
